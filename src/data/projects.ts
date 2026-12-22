@@ -48,8 +48,8 @@ export const projects: Project[] = [
     id: 'clareia',
     language: 'Java + TypeScript',
     description: {
-      pt: 'Sistema para clínicas odontológicas, com agenda, pacientes e equipe. MVP criado em dupla para uma competição, com API em Java e Spring Boot.',
-      en: 'System for dental clinics, covering scheduling, patients and staff. MVP built in a team of two for a competition, with a Java and Spring Boot API.',
+      pt: 'Sistema para clínicas odontológicas, com agenda, pacientes e equipe. MVP criado em trio para uma competição, com API em Java e Spring Boot.',
+      en: 'System for dental clinics, covering scheduling, patients and staff. MVP built in a team of three for a competition, with a Java and Spring Boot API.',
     },
     stack: ['Java', 'Spring Boot', 'PostgreSQL', 'Flyway', 'TypeScript', 'React', 'Tailwind CSS', 'Zod', 'Docker'],
     diagram: {
