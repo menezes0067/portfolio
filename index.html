@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-lang="java">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deivid Menezes | Software Engineer</title>
+<meta name="description" content="Portfólio de Deivid Menezes, Software Engineer: projetos em Rust, TypeScript e Java, stack, trajetória e contato.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root{--bg:#0a0a0a;--bg2:#0a0a0a;--ink:#f4f4f4;--hi:#f4f4f4;--soft:#a8a8a8;--dim:#646464;--line:#333;--obj:#9c9c9c;--str:#a8a8a8;--key:#f4f4f4;--luz:#f4f4f4;--barra:#0a0a0a}
+[data-inv]{color-scheme:light;--bg:#f4f4f4;--bg2:#f4f4f4;--ink:#0a0a0a;--hi:#0a0a0a;--soft:#555;--dim:#989898;--line:#c4c4c4;--obj:#7d7d7d;--str:#5c5c5c;--key:#0a0a0a;--luz:#0a0a0a;--barra:#f4f4f4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--mono);overflow-x:clip;padding-bottom:60px;transition:background .5s}
+section,footer,header{padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))}
+section{padding-block:clamp(48px,7vw,96px)}
+h1,h2,h3,p,ul,ol,pre,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1{font-size:clamp(38px,4.9vw,64px);line-height:1.08;font-weight:800;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.04em}
+h3{font-size:22px;line-height:1.25;letter-spacing:-.02em}
+a{color:inherit;text-underline-offset:5px}
+p{max-width:62ch}pre{font:inherit;overflow-x:auto}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.cmd,#code{font-variant-ligatures:none}
+.cmd{color:var(--hi);font-size:15px;margin-bottom:10px}
+.lead{color:var(--soft)}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--bg);transition:background .5s}
+header a{display:inline-flex;align-items:center;min-height:52px;text-decoration:none;font-size:15px}
+header a:hover{color:var(--hi)}header nav{display:flex;gap:24px}header b{font-weight:800}
+
+#inicio{position:relative;min-height:min(780px,calc(100svh - 112px));padding-block:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;overflow:hidden}
+#cena{position:absolute;top:0;left:0;width:100%;overflow:hidden;pointer-events:none;contain:strict}
+#cena pre{position:absolute;top:0;left:0;overflow:visible;font-size:12px;line-height:13px;font-variant-ligatures:none;font-weight:600}
+main,#term{z-index:1}main{position:relative}
+h1,h2{width:fit-content;max-width:100%}
+#faz{font-size:clamp(20px,2.1vw,26px);line-height:1.35;font-weight:600;letter-spacing:-.02em}
+.lado{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.slot{min-height:360px;align-self:stretch}
+.caixa{background:var(--bg);border:1px solid var(--line)}
+header{border-bottom:1px solid var(--line)}
+#cd{color:var(--dim)}#cb{color:var(--obj)}#cl{color:var(--ink)}
+#txt{position:relative;display:grid;gap:22px}
+#slot{align-self:stretch;min-height:min(520px,60svh)}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border:1px solid var(--soft);background:none;color:var(--ink);text-decoration:none;font-weight:600;white-space:pre}
+.btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn:hover{background:var(--ink);color:var(--bg)}.btn.on:hover{background:var(--bg);color:var(--ink)}
+
+
+.alt{background:var(--bg2);transition:background .5s}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:clamp(28px,5vw,72px);align-items:center}
+.two>div{display:grid;gap:16px}
+#ed{gap:0!important}
+#barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-left:20px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft)}
+#barra button{min-height:44px;padding:0 20px;border:0;background:none;color:var(--hi)}#barra button:hover{background:var(--bg2);color:var(--ink)}
+#code{display:grid;font-size:clamp(13px,1.05vw,13.6px);line-height:1.75;padding:clamp(16px,2vw,26px);white-space:pre-wrap;overflow-wrap:anywhere}
+#code>span{grid-area:1/1}#tudo{opacity:0}
+#code i{font-style:normal;font-weight:800}#code s{text-decoration:none;color:var(--soft)}#code q{quotes:none;color:var(--str)}#code u{text-decoration:none;color:var(--key)}
+#cur{display:inline-block;width:.6em;height:1.2em;margin-right:-.6em;vertical-align:-.22em;background:var(--hi)}
+#cur.fim{animation:pisca 1.1s steps(2,jump-none) infinite}@keyframes pisca{to{opacity:0}}
+
+#tui{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);margin-top:32px}
+#lista{border-right:1px solid var(--line)}
+#lista button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:60px;align-items:center;padding:0 18px;background:none;border:0;border-bottom:1px solid var(--line);text-align:left}
+#lista button span{color:var(--soft);font-size:14px}
+#lista button:hover{text-decoration:underline;text-underline-offset:5px}
+#lista button[aria-pressed=true]{background:var(--hi);color:var(--bg);font-weight:800}
+#lista button[aria-pressed=true] span{color:var(--bg)}
+#det{padding:clamp(18px,3vw,36px);display:grid;gap:20px}
+#ps{display:flex;flex-wrap:wrap;gap:8px}#ps li{border:1px solid var(--line);padding:4px 11px;font-size:14px;color:var(--ink)}
+#diag{font-size:clamp(12px,1.5vw,17px);line-height:1.3;color:var(--hi);font-variant-ligatures:none}
+
+#arv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 32px;margin-top:32px}
+#arv h3{padding-bottom:8px}#arv li{display:flex;gap:.6em;padding:5px 0;color:var(--soft)}#arv li::before{content:"|--";color:var(--hi);font-variant-ligatures:none}
+#arv li:last-child::before{content:"`--"}
+#log{margin-top:32px}
+#log li{display:grid;grid-template-columns:28px 110px minmax(0,1fr);gap:4px 16px;padding-bottom:34px;position:relative}
+#log .inst{color:var(--ink);padding:2px 0 6px}
+#log li::before{content:"*";font-weight:800;font-size:24px;line-height:28px;color:var(--hi)}
+#log li:not(:last-child)::after{content:"";position:absolute;left:7px;top:30px;bottom:4px;border-left:1px solid var(--dim)}
+#log time{color:var(--hi)}#log p{color:var(--soft)}
+
+#contato>div:first-child{display:grid;gap:20px}#contato .cmd{margin:0}
+#contato .mail{font-size:clamp(19px,3vw,32px);font-weight:800;letter-spacing:-.03em}
+
+#term{position:fixed;inset:auto 0 0;z-index:9;background:var(--barra);color:var(--ink);border-top:1px solid var(--line)}
+#term form{display:flex;align-items:center;gap:10px;min-height:56px;padding-inline:max(5vw,16px,calc((100vw - 1240px)/2))}
+#term label{color:var(--hi);font-weight:800;white-space:nowrap}
+#cmd{flex:1;min-height:44px;border:0;background:none;font-size:16px;outline:0}
+#cmd::placeholder{color:var(--soft);opacity:1}
+#term form:focus-within{box-shadow:inset 0 3px var(--hi)}
+#term button{min-height:44px;padding:0 14px;border:0;background:var(--ink);color:var(--bg)}
+#saida{border-bottom:1px solid var(--line);padding:14px max(5vw,16px,calc((100vw - 1240px)/2))}
+#saida[hidden]{display:none}
+#out{max-height:38svh;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px}
+#out b{display:block;margin-top:8px}
+#sug{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#sug button{background:none;color:var(--ink);border:1px solid var(--soft);font-size:14px}
+@media(max-width:860px){
+ #inicio{grid-template-columns:minmax(0,1fr);align-content:start;gap:8px;padding-top:28px}
+ #slot{min-height:340px}.slot{min-height:300px}
+ .two,#tui,.lado{grid-template-columns:minmax(0,1fr)}#lista{border-right:0}
+ #lista button{min-height:50px}#arv{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){header nav{gap:16px}header a{font-size:14px}header b{display:none}header nav{width:100%;justify-content:space-between}
+ #arv,#log li{grid-template-columns:22px minmax(0,1fr)}#log li>div{grid-column:2}.pc{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="cena" aria-hidden="true"><pre id="cd"></pre><pre id="cb"></pre><pre id="cl"></pre></div>
+<header><a href="#inicio"><b>~/deivid</b></a>
+<nav aria-label="Seções"><a href="#projetos">projetos</a><a href="#stack">stack</a><a href="#trajetoria">trajetória</a><a href="#contato">contato</a></nav></header>
+<main>
+<section id="inicio">
+ <div id="txt">
+  <h1>Deivid Menezes</h1>
+  <p id="faz">Software Engineer</p>
+  <p class="lead">Tiro ideias do papel e transformo em software.</p>
+  <div class="row"><a class="btn on" href="#projetos">Ver projetos</a><button class="btn" data-run="curriculo">Currículo</button></div>
+ </div>
+ <div id="slot" class="slot" data-f="xicara" role="img" aria-label="Xícara de café em ASCII"></div>
+</section>
+
+<section id="sobre" class="two">
+ <div><p class="cmd">$ cat perfil.ts</p><h2>Perfil</h2>
+ <p class="lead">Backend, web e mobile, com PostgreSQL no banco e Docker, Linux e Nix na infraestrutura.</p></div>
+ <div id="ed" class="caixa"><div id="barra"><span>perfil.ts</span><button id="denovo">Digitar de novo</button></div><pre id="code"><span id="tudo"></span><span id="dig" aria-hidden="true"></span></pre></div>
+</section>
+
+<section id="projetos">
+ <p class="cmd">$ ls projetos/</p><h2>Projetos</h2>
+ <div id="tui" class="caixa"><div id="lista" role="group" aria-label="Escolher projeto"></div>
+ <div id="det" aria-live="polite"><h3 id="pn"></h3><p id="pd" class="lead"></p><pre id="diag" role="img"></pre><ul id="ps" aria-label="Stack do projeto"></ul><div class="row" id="pa"></div></div></div>
+</section>
+
+<section id="stack" class="lado"><div><p class="cmd">$ tree stack/</p><h2>Stack</h2><div id="arv"></div></div><div class="slot" data-f="pilha" role="img" aria-label="Camadas empilhadas em ASCII"></div></section>
+
+<section id="trajetoria" class="lado"><div><p class="cmd">$ git log --graph</p><h2>Trajetória</h2><ol id="log"></ol></div><div class="slot" data-f="ramo" role="img" aria-label="Ramificação de commits em ASCII"></div></section>
+
+<section id="contato" class="lado"><div><p class="cmd">$ mail deivid</p><h2>Contato</h2><p class="lead">Tem uma vaga? Vamos conversar.</p>
+ <p class="mail">menezezx@proton.me</p>
+ <div class="row"><button class="btn on" id="copiar">Copiar e-mail</button><a class="btn" href="https://github.com/menezes0067" target="_blank" rel="noopener">GitHub</a><a class="btn" href="https://www.linkedin.com">LinkedIn</a></div></div>
+<div class="slot" data-f="carta" role="img" aria-label="Envelope em ASCII"></div></section>
+</main>
+<div id="term"><div id="saida" hidden><div id="out" role="log" tabindex="0" aria-label="Saída do terminal"></div><div id="sug"></div></div>
+<form><label for="cmd"><span class="pc">visitante@portfolio:</span>~$</label><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="digite help"><button id="fechar" type="button" hidden>Fechar</button></form></div>
+
+<script>
+{
+const {hypot,abs,max,min,sin,cos,sqrt}=Math;
+const $=i=>document.getElementById(i),root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion:reduce)');
+const GH='https://github.com/menezes0067';
+const P=[
+{id:'migguard',l:'Rust',d:'Uma migration pode funcionar em desenvolvimento e travar a produção, onde há dados e acessos reais. O migguard lê o SQL antes disso, explica o risco e sugere um caminho mais seguro, na linha de comando ou no CI. Em desenvolvimento, com foco em PostgreSQL.',s:['Rust','sqlparser','clap','anyhow','CI/CD'],g:['sql','migguard','ci','regras'],a:[['Ver código',GH+'/migguard']]},
+{id:'letraria',l:'TypeScript',d:'Sistema de biblioteca com API em NestJS e interface em React, do cadastro do acervo à devolução com multa. Projeto acadêmico.',s:['TypeScript','NestJS','TypeORM','PostgreSQL','React','Tailwind CSS','Vitest','Docker'],g:['web','api','postgres','multas'],a:[['Ver código',GH+'/Letraria']]},
+{id:'clareia',l:'Java + TypeScript',d:'Sistema para clínicas odontológicas, com agenda, pacientes e equipe. MVP criado em dupla para uma competição, com API em Java e Spring Boot.',s:['Java','Spring Boot','PostgreSQL','Flyway','TypeScript','React','Tailwind CSS','Zod','Docker'],g:['web','spring','banco','jwt'],a:[['Abrir o site','https://clareia-dun.vercel.app/'],['Ver código',GH+'/clareia']]},
+{id:'imovelapp',l:'Java',d:'Sistema para cadastrar, consultar, editar e remover imóveis e proprietários, com API REST em Java e telas próprias.',s:['Java','Javalin','MySQL','JDBC','Maven','JavaScript','HTML','CSS'],g:['api','dao','mysql','modelos'],a:[['Ver código',GH+'/imovelapp_']]}];
+const S={languages:['Java','TypeScript','PHP','Python','Dart','Rust'],backend:['Spring','Node.js','Express','Fastify','Laravel'],frontend:['React'],mobile:['Flutter'],database:['PostgreSQL'],infra:['Docker','Linux','Nix']};
+const lst=(v,a,b)=>a+v.map(x=>`"${x}"`).join(', ')+b,E=Object.entries(S);
+const COD=`const deivid = {
+  name: "Deivid Menezes",
+  role: "Software Engineer",
+  stack: {
+${E.map(([k,v])=>`    ${(k+':').padEnd(10)} ${lst(v,'[',']')},`).join('\n')}
+  },
+  contact: "menezezx@proton.me",
+};`;
+const T=[['2024–hoje','Engenharia de Software','Indo além do código que funciona: arquitetura, testes e decisões que mantêm um sistema de pé.','Universidade de Mogi das Cruzes, conclusão em 2028'],['2021–2023','Técnico em Desenvolvimento de Sistemas','Onde tudo começou. Saí com a base em lógica, banco de dados e desenvolvimento, e com vontade de ir mais fundo.','Etec de Guaianazes']];
+$('lista').innerHTML=P.map(p=>`<button data-p="${p.id}">${p.id}/<span>${p.l}</span></button>`).join('');
+$('arv').innerHTML=Object.entries(S).map(([k,v])=>`<div><h3>${k}/</h3><ul>${v.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('log').innerHTML=T.map(t=>`<li><time>${t[0]}</time><div><h3>${t[1]}</h3><p class="inst">${t[3]}</p><p>${t[2]}</p></div></li>`).join('');
+
+// ---------- diagrama do projeto ----------
+let dg='',trilho=[];
+function diagrama([a,b,c,d]){
+ const bar=s=>'+'+'-'.repeat(s.length+2)+'+',mid=s=>'| '+s+' |';
+ const top=[a,b,c].map(bar).join('    '),m=[a,b,c].map(mid).join('--->');
+ const x=a.length+8+Math.floor((b.length+4)/2),off=Math.max(0,x-Math.floor((d.length+4)/2)),sp=' '.repeat(off);
+ dg=[top,m,top,' '.repeat(x)+'|',' '.repeat(x)+'v',sp+bar(d),sp+mid(d),sp+bar(d)].join('\n');
+ trilho=[];const o=top.length+1;[...m].forEach((ch,i)=>{if(ch==='-')trilho.push(o+i)});
+ $('diag').textContent=dg;$('diag').setAttribute('aria-label',`Arquitetura: ${a} envia para ${b}, que envia para ${c} e usa ${d}`);
+}
+// ---------- digitação ----------
+const escH=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const RE=/("[^"]*")|\b(record|var|new|const|struct|static)\b|\b(\w+)(?=:)|([\s\S])/g;
+const pinta=t=>{let h='',m;RE.lastIndex=0;while(m=RE.exec(t))h+=m[1]?`<q>${escH(m[1])}</q>`:m[2]?`<i>${m[2]}</i>`:m[3]?`<u>${m[3]}</u>`:escH(m[4]);return h};
+let pos=0,naTela=false;
+const mostra=()=>{const t=COD;$('dig').innerHTML=pinta(t.slice(0,pos))+`<span id="cur"${pos>=t.length?' class="fim"':''}></span>`};
+function digitar(){$('tudo').innerHTML=pinta(COD);pos=still.matches?COD.length:0;mostra()}
+function tecla(dt){const t=COD;if(!naTela||pos>=t.length)return;
+ pos=min(t.length,pos+max(1,Math.round(dt*110*(.4+Math.random()*1.2))));
+ while(t[pos]===' ')pos++; // indentação entra de uma vez, como num editor
+ mostra()}
+// ---------- estado ----------
+function abrir(id){const p=P.find(p=>p.id===id);
+ $('pn').textContent=p.id;$('pd').textContent=p.d;$('ps').innerHTML=p.s.map(x=>`<li>${x}</li>`).join('');$('pa').innerHTML=p.a.map(([n,u],i)=>`<a class="btn${i?'':' on'}" href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');diagrama(p.g);
+ document.querySelectorAll('[data-p]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===id));}
+// ---------- cena 3D em ASCII (campos de distância) ----------
+let mat=0;
+const box=(x,y,z,a,b,c)=>{x=abs(x)-a;y=abs(y)-b;z=abs(z)-c;return hypot(max(x,0),max(y,0),max(z,0))+min(max(x,y,z),0)};
+const cil=(x,y,z,r,h)=>{const a=hypot(x,z)-r,b=abs(y)-h;return hypot(max(a,0),max(b,0))+min(max(a,b),0)};
+const F={
+ xicara(x,y,z){
+  const fora=cil(x+.15,y,z,.8,.72),dentro=cil(x+.15,y-.2,z,.66,.72);
+  const copo=max(fora,-dentro),asa=hypot(hypot(x-.72,y-.02)-.36,z)-.11;
+  const corpo=min(copo,max(asa,-(x-.6))),cafe=cil(x+.15,y-.3,z,.67,.04),pires=cil(x+.15,y+.84,z,1.15,.06);
+  mat=cafe<corpo&&cafe<pires?1:0;return min(corpo,cafe,pires)},
+};
+// 14 caracteres por textura, do mais claro ao mais denso
+const RAMPAS={xicara:".,:;=+cvoaJA&@"};
+// objetos das outras seções
+const cap=(x,y,z,ax,ay,bx,by,rr)=>{const dx=bx-ax,dy=by-ay,h=max(0,min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));return hypot(x-ax-dx*h,y-ay-dy*h,z)-rr};
+F.pilha=(x,y,z,g)=>{let d=9,q=0;const sel=3-(g*2.2|0)%4;for(let i=0;i<4;i++){const b=box(x,y-(i-1.5)*.66,z,.78,.05,.78)-.04;if(b<d){d=b;q=i===sel?1:0}}mat=q;return d};
+F.ramo=(x,y,z)=>{const l=min(cap(x,y,z,-.45,-1.2,-.45,1.2,.075),cap(x,y,z,-.45,-.75,.5,-.25,.075),cap(x,y,z,.5,-.25,.5,.35,.075),cap(x,y,z,.5,.35,-.45,.85,.075));
+ let n=9;for(const[a,b]of[[-.45,-1.1],[-.45,-.3],[-.45,.85],[.5,-.22],[.5,.35]])n=min(n,hypot(x-a,y-b,z)-.21);mat=n<l?1:0;return min(l,n)};
+F.carta=(x,y,z)=>{const b=box(x,y,z,1.1,.72,.07)-.03,q=z+.11,l=min(cap(x,y,q,-1.08,.7,0,-.08,.05),cap(x,y,q,1.08,.7,0,-.08,.05));mat=l<b?1:0;return min(b,l)};
+const INC={xicara:.5,pilha:.36,ramo:.1,carta:.25};
+RAMPAS.pilha=RAMPAS.ramo=RAMPAS.carta='.,:;-=+*oa#%&@';
+
+let CW=7.2,CH=13;
+const CONTEUDO='h1,h2,main p,#inicio .row,#contato .row,.caixa,#arv>div,#log li';
+function medir(){const m=document.createElement('pre');m.textContent='0'.repeat(100);m.style.width='max-content';$('cena').append(m);CW=m.getBoundingClientRect().width/100||7.2;m.remove()}
+// pinta um objeto dentro do espaço reservado para ele
+function objeto(t,{cx,cy,esc,f:nome},cols,R0,rows,ocup,B,H){
+ const g=t*.35,forma=F[nome],RAMPA=RAMPAS[nome],vira=sin(t*.55)*.55+(nome==='pilha'?.75:0),inc=INC[nome];
+ const cp=cos(inc),sp=sin(inc),ca=cos(vira),sa=sin(vira);
+ const f=(x,y,z)=>forma(x,y,z,g);
+ const rot=(x,y,z)=>{const Y=y*cp-z*sp,Z=y*sp+z*cp;return[x*ca+Z*sa,Y,-x*sa+Z*ca]};
+ const d=rot(0,0,1),l=rot(-.52,.62,-.59),R=1.5*esc;
+ for(let r=max(0,((cy-R*1.05)/CH|0)-R0);r<min(rows,(cy+R)/CH-R0);r++){const v=(cy-(r+R0+.5)*CH)/esc;
+  for(let c=max(0,(cx-R)/CW|0);c<min(cols,(cx+R)/CW);c++){const i=r*cols+c;if(ocup[i])continue;const u=((c+.5)*CW-cx)/esc;let hit=false;
+   if(u*u+v*v<2.1){const o=rot(u,v,-2);let k=0;
+    for(let n=0;n<30&&k<4;n++){const q=f(o[0]+d[0]*k,o[1]+d[1]*k,o[2]+d[2]*k);if(q<.012){hit=true;break}k+=q}
+    if(hit){const x=o[0]+d[0]*k,y=o[1]+d[1]*k,z=o[2]+d[2]*k,e=.02,w=f(x,y,z),mm=mat;
+     const nx=f(x+e,y,z)-w,ny=f(x,y+e,z)-w,nz=f(x,y,z+e)-w,n=hypot(nx,ny,nz)||1,luz=max(0,(nx*l[0]+ny*l[1]+nz*l[2])/n)*.88+.1;
+     if(mm)H[i]=RAMPA[min(13,8+luz*6|0)];else B[i]=RAMPA[min(13,luz*14|0)];ocup[i]=2}}
+   if(!hit&&nome==='xicara'&&v>.72&&v<1.5){const on=sin(v*7-t*2.2)*.09,q=min(abs(u+.45-on),abs(u+.12+on),abs(u-.2-on));
+    if(q<.045&&sin(v*11-t*3+u*4)>-.55){H[i]=v>1.2?':':v>.98?'(':'S';ocup[i]=3}}}}
+}
+// para cada célula, a célula de origem mais próxima (distância euclidiana em duas varreduras)
+function maisPerto(ocup,alvo,cols,rows){
+ const n=cols*rows,X=new Float32Array(n),Y=new Float32Array(n),d=new Float32Array(n).fill(1e9),CW2=CW*CW,CH2=CH*CH;
+ for(let r=0,i=0;r<rows;r++)for(let c=0;c<cols;c++,i++)if(ocup[i]===alvo){X[i]=c;Y[i]=r;d[i]=0}
+ const v=(i,k,c,r)=>{if(d[k]>9e8)return;const x=c-X[k],y=r-Y[k],q=x*x*CW2+y*y*CH2;if(q<d[i]){d[i]=q;X[i]=X[k];Y[i]=Y[k]}};
+ const linha=(r,p)=>{const b=r*cols,tem=r+p>=0&&r+p<rows;
+  for(let c=0;c<cols;c++){const i=b+c;if(!d[i])continue;if(c)v(i,i-1,c,r);if(tem){const k=i+p*cols;v(i,k,c,r);if(c)v(i,k-1,c,r);if(c<cols-1)v(i,k+1,c,r)}}
+  for(let c=cols-2;c>=0;c--)if(d[b+c])v(b+c,b+c+1,c,r)};
+ for(let r=0;r<rows;r++)linha(r,-1);
+ for(let r=rows-1;r>=0;r--)linha(r,1);
+ for(let i=0;i<n;i++)d[i]=sqrt(d[i]);return d}
+let txtChave='',txtDist=null; // o texto não se move: só recalcula ao rolar ou redimensionar
+// ---------- o mouse desmonta o objeto ----------
+const RAIO=105;let rastro=[],cur=null; // cada ponto por onde o cursor passou: posição, quando chegou (n) e quando saiu (s)
+const solta=()=>{cur=null;const u=rastro.at(-1);if(u&&!u.s)u.s=performance.now()/1000};
+function toca(x,y){if(still.matches)return;cur={x,y};const u=rastro.at(-1),Y=y+scrollY,n=performance.now()/1000;
+ if(u&&!u.s&&hypot(u.x-x,u.y-Y)<14)return;if(u&&!u.s)u.s=n;rastro.push({x,y:Y,n,s:0});if(rastro.length>40)rastro.shift()}
+const suave=x=>{x=min(1,max(0,x));return x*x*(3-2*x)};
+function desmonta(t,cols,R0,rows,ocup,D,B,H){
+ rastro=rastro.filter(p=>!p.s||t-p.s<1.5);
+ const P=rastro.map(p=>({x:p.x,y:p.y,k:suave((t-p.n)/.22)*(p.s?1-suave((t-p.s)/1.5):1)})).filter(p=>p.k>.01);if(!P.length)return;
+ const voa=[];let x0=1e9,x1=0,y0=1e9,y1=0;for(const p of P){x0=min(x0,p.x);x1=max(x1,p.x);y0=min(y0,p.y);y1=max(y1,p.y)}
+ for(let r=max(0,((y0-RAIO)/CH|0)-R0);r<min(rows,(y1+RAIO)/CH-R0);r++)for(let c=max(0,(x0-RAIO)/CW|0);c<min(cols,(x1+RAIO)/CW);c++){
+  const i=r*cols+c;if(ocup[i]<2)continue;const x=(c+.5)*CW,y=(r+R0+.5)*CH;let vx=0,vy=0,q=0;
+  for(const p of P){const dx=x-p.x,dy=y-p.y,d=hypot(dx,dy);if(d>=RAIO)continue;const w=(1-d/RAIO)*p.k;vx+=dx/(d||1)*w;vy+=dy/(d||1)*w;q=max(q,w)}
+  // cada caractere se solta num momento, voa para fora do cursor e volta pelo mesmo caminho
+  const a=sorte(c,r+R0),b=sorte(c+977,r+R0),f=suave((q-a*.38)*2.6);if(f<.02)continue;
+  const e=sorte(c+331,r+R0+577),ang=Math.atan2(vy,vx)+(b-.5)*2.2,dist=f*(12+190*e*e),L=H[i]!==' '?H:B;
+  voa.push([dist>CH?H:L,L[i],x+cos(ang)*dist,y+sin(ang)*dist]);L[i]=' '}
+ for(const[L,ch,x,y]of voa){const c=x/CW|0,r=(y/CH|0)-R0;if(c<0||c>=cols||r<0||r>=rows)continue;const i=r*cols+c;
+  if(ocup[i]===1||H[i]!==' ')continue;L[i]=ch;D[i]=' ';if(L===H)B[i]=' '}
+}
+// desenha o trecho visível, preso ao documento para rolar junto
+// sorteio fixo por célula do documento, para a poeira não pular ao rolar
+const sorte=(c,r)=>{let h=Math.imul(c+1,374761393)^Math.imul(r+1,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296};
+function desenha(t){
+ const sy=scrollY,vh=innerHeight,W=root.clientWidth,cols=Math.ceil(W/CW);
+ // objetos cuja seção está na tela; o quadro inclui o objeto inteiro para o fundo não mudar ao rolar
+ const vis=[...document.querySelectorAll('.slot')].map(e=>{const q=e.getBoundingClientRect(),p=e.closest('section').getBoundingClientRect(),k=e.dataset.f;
+  const o={cx:q.left+q.width/2,cy:q.top+sy+q.height/2,esc:min(q.width/2.75,q.height/2.9,190),f:k,y0:p.top+sy,y1:p.bottom+sy,alcance:k==='xicara'||k==='carta'?640:460,ver:p.bottom>-40&&p.top<vh+40};
+  return o}).filter(o=>o.ver);
+ let y0=max(0,sy-130),y1=sy+vh+130;for(const o of vis){y0=min(y0,o.cy-1.5*o.esc);y1=max(y1,o.cy+1.5*o.esc)}
+ const R0=max(0,y0/CH|0),rows=(min(document.body.offsetHeight,y1)/CH|0)-R0;if(rows<1)return;
+ const N=cols*rows,ocup=new Uint8Array(N),D=Array(N).fill(' '),B=Array(N).fill(' '),H=Array(N).fill(' ');
+ let chave=[cols,rows,R0,CW].join();
+ for(const e of document.querySelectorAll(CONTEUDO)){const q=e.getBoundingClientRect();
+  const r0=max(0,((q.top+sy)/CH|0)-R0),r1=min(rows,Math.ceil((q.bottom+sy)/CH)-R0),c0=max(0,(q.left-6)/CW|0),c1=min(cols,Math.ceil((q.right+6)/CW));
+  if(r1>r0)chave+='|'+[r0,r1,c0,c1];
+  for(let r=r0;r<r1;r++)ocup.fill(1,r*cols+c0,r*cols+c1)}
+ for(const o of vis)objeto(t,o,cols,R0,rows,ocup,B,H);
+ if(vis.length){const objD=maisPerto(ocup,2,cols,rows);if(chave!==txtChave){txtChave=chave;txtDist=maisPerto(ocup,1,cols,rows)}const txtD=txtDist;
+  for(let r=0;r<rows;r++){const y=(r+R0+.5)*CH,o=vis.find(o=>y>=o.y0&&y<o.y1);if(!o)continue;
+   const borda=min(1,o.y0<80?1:(y-o.y0)/110,(o.y1-y)/110),R=RAMPAS[o.f];
+   for(let c=0;c<cols;c++){const i=r*cols+c;if(ocup[i])continue;const d=objD[i];if(d>o.alcance||d<CH*1.3)continue;
+    // densidade: queda com a distância x respiro em volta do texto x manchas suaves
+    const f=(1-d/o.alcance)**1.9*min(1,max(0,(txtD[i]-12)/110))*borda;if(f<.012)continue;
+    const x=c*CW,p=f*.62*(.72+.28*sin(x*.011+t*.22+sin(y*.014-t*.16)*1.7));
+    // cada grão acende e apaga no próprio tempo
+    const g=sorte(c,r+R0)+t*.035,q=abs(2*(g-Math.floor(g))-1);
+    if(q<p)D[i]=R[min(5,(p-q)*11|0)]}}}
+ desmonta(t,cols,R0,rows,ocup,D,B,H);
+ const junta=a=>{let o='';for(let r=0;r<rows;r++)o+=a.slice(r*cols,r*cols+cols).join('')+'\n';return o};
+ const cd=junta(D),cb=junta(B),cl=junta(H),c=$('cena');
+ c.style.top=R0*CH+'px';c.style.height=rows*CH+'px';$('cd').textContent=cd;$('cb').textContent=cb;$('cl').textContent=cl;
+}
+let ult=0;
+function quadro(ms){requestAnimationFrame(quadro);if(still.matches||ms-ult<45)return;const dt=min(.1,(ms-ult)/1000);ult=ms;
+ tecla(dt);
+ const t0=performance.now();desenha(ms/1000);root.dataset.custo=(performance.now()-t0).toFixed(1);
+ if(trilho.length){const i=trilho[(ms/110|0)%trilho.length];$('diag').textContent=dg.slice(0,i)+'o'+dg.slice(i+1)}}
+addEventListener('pointermove',e=>toca(e.clientX,e.clientY),{passive:true});
+addEventListener('pointerdown',e=>toca(e.clientX,e.clientY),{passive:true});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(e.pointerType!=='mouse')solta()});
+root.addEventListener('pointerleave',solta);
+addEventListener('scroll',()=>{if(cur)toca(cur.x,cur.y)},{passive:true});
+const agora=()=>still.matches?1.2:performance.now()/1000;let larg=0;
+const ro=new ResizeObserver(()=>{if(root.clientWidth!==larg){larg=root.clientWidth;medir()}desenha(agora())});
+addEventListener('scroll',()=>{if(still.matches)requestAnimationFrame(()=>desenha(1.2))},{passive:true});
+
+// ---------- terminal ----------
+const hist=[];let hi=0;
+const ir=id=>$(id).scrollIntoView();
+const C={
+ help:()=>`ls               lista os projetos
+abrir <projeto>  mostra um projeto
+sobre, stack, trajetoria, contato
+curriculo        baixa o currículo
+neofetch         resumo do perfil
+inverter         troca preto e branco
+clear            limpa a tela`,
+ ls:()=>P.map(p=>(p.id+'/').padEnd(12)+p.l).join('\n'),
+ abrir(a){const p=P.find(p=>p.id===(a||'').replace(/^projetos\//,'').replace(/\/$/,''));if(!p)return`abrir: projeto não encontrado. Tente: ${P.map(p=>p.id).join(', ')}`;abrir(p.id);ir('projetos');return`abrindo ${p.id}/`},
+ curriculo:()=>'O PDF do currículo entra aqui na versão final.',
+ neofetch:()=>['deivid@portfolio','role'.padEnd(11)+'Software Engineer',...E.map(([k,v])=>k.padEnd(11)+v.join(', '))].join('\n'),
+ inverter:()=>root.toggleAttribute('data-inv')?'preto no branco':'branco no preto',
+ sudo:()=>'visitante não está no arquivo sudoers. Este incidente será relatado.',
+};
+for(const s of['sobre','projetos','stack','trajetoria','contato'])C[s]=()=>{ir(s);return`indo para ${s}/`};
+C.cd=C.cat=a=>C[(a||'').replace(/\/$/,'')]&&a?C[a.replace(/\/$/,'')]():C.abrir(a);
+function painel(v){$('saida').hidden=$('fechar').hidden=!v}
+function roda(txt){txt=txt.trim();if(!txt)return;hist.push(txt);hi=hist.length;painel(true);
+ if(txt==='clear'){$('out').replaceChildren();return}
+ const[n,...a]=txt.split(/\s+/),k=n.toLowerCase(),b=document.createElement('b'),o=document.createElement('div');
+ b.textContent='$ '+txt;o.textContent=Object.hasOwn(C,k)?C[k](a.join(' ')):`${n}: comando não encontrado. Digite help.`;
+ $('out').append(b,o);$('out').scrollTop=1e6}
+$('sug').innerHTML=['help','ls','inverter','neofetch','contato'].map(c=>`<button type="button" data-run="${c}">${c}</button>`).join('');
+document.querySelector('#term form').addEventListener('submit',e=>{e.preventDefault();roda($('cmd').value);$('cmd').value=''});
+$('cmd').addEventListener('keydown',e=>{
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();hi=max(0,min(hist.length,hi+(e.key==='ArrowUp'?-1:1)));$('cmd').value=hist[hi]||''}
+ else if(e.key==='Escape'){painel(false);$('cmd').blur()}
+ else if(e.key==='Tab'&&!e.shiftKey&&$('cmd').value){const v=$('cmd').value,ops=[...Object.keys(C),...P.map(p=>'abrir '+p.id)],m=ops.find(o=>o.startsWith(v)&&o!==v);if(m){e.preventDefault();$('cmd').value=m}}});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT/.test(document.activeElement.tagName)){e.preventDefault();$('cmd').focus()}});
+$('denovo').onclick=digitar;
+const ioc=new IntersectionObserver(e=>naTela=e[0].isIntersecting,{threshold:.25});ioc.observe($('ed'));
+$('fechar').onclick=()=>painel(false);
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p)abrir(b.dataset.p);if(b.dataset.run)roda(b.dataset.run)});
+$('copiar').onclick=async()=>{try{await navigator.clipboard.writeText('menezezx@proton.me');$('copiar').textContent='Copiado'}catch{$('copiar').textContent='Selecione o e-mail acima'}setTimeout(()=>$('copiar').textContent='Copiar e-mail',2000)};
+digitar();abrir('migguard');medir();ro.observe(document.body);document.fonts?.ready.then(()=>{medir();desenha(agora())});requestAnimationFrame(quadro);
+}
+</script>
+</body>
+</html>
